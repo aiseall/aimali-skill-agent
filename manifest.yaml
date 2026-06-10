@@ -1,0 +1,48 @@
+version: 0.1.0
+type: plugin
+author: aimali
+name: aimali_skill_agent
+label:
+  en_US: AI Maly Skill Agent
+  zh_Hans: AI码力 Skill Agent
+description:
+  en_US: A skill-based agent strategy that loads reusable task skills and guides the model to execute work with repeatable playbooks.
+  zh_Hans: AI码力出品的 Skill Agent 策略插件，可加载可复用任务技能，让模型按稳定的方法论执行任务。
+created_at: 2026-06-07T00:00:00Z
+icon: icon.jpeg
+resource:
+  memory: 268435456
+  permission:
+    tool:
+      enabled: true
+    model:
+      enabled: true
+      llm: true
+      text_embedding: false
+      rerank: false
+      tts: false
+      speech2text: false
+      moderation: false
+    node:
+      enabled: false
+    endpoint:
+      enabled: false
+    app:
+      enabled: false
+    storage:
+      enabled: true
+      size: 1048576
+privacy:
+  file: PRIVACY.md
+meta:
+  version: 0.1.0
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+plugins:
+  agent_strategies:
+    - provider/aimali_skill_agent.yaml

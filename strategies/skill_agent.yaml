@@ -1,0 +1,107 @@
+identity:
+  name: aimali_skill_agent
+  author: aimali
+  label:
+    en_US: AI Maly Skill Agent
+    zh_Hans: AI码力 Skill Agent
+
+description:
+  en_US: Selects matching skills for the user query, injects their playbooks into the model context, and optionally uses external tools.
+  zh_Hans: 根据用户问题匹配技能，将技能方法论注入模型上下文，并可按需调用外部工具。
+
+parameters:
+  - name: model
+    type: model-selector
+    scope: tool-call&llm
+    required: true
+    label:
+      en_US: Model
+      zh_Hans: 模型
+
+  - name: tools
+    type: array[tools]
+    required: false
+    label:
+      en_US: External Tools
+      zh_Hans: 外部工具
+
+  - name: query
+    type: string
+    required: true
+    label:
+      en_US: Query
+      zh_Hans: 用户问题
+
+  - name: enabled_skills
+    type: string
+    required: false
+    default: all
+    label:
+      en_US: Enabled Skills
+      zh_Hans: 启用技能
+    placeholder:
+      en_US: "Comma-separated skill names, or all"
+      zh_Hans: "逗号分隔技能名，或填写 all"
+    form: form
+
+  - name: custom_skills
+    type: string
+    required: false
+    label:
+      en_US: Custom Skills YAML
+      zh_Hans: 自定义 Skill YAML
+    placeholder:
+      en_US: |
+        - name: sales-summary
+          description: Summarize sales opportunities
+          triggers:
+            - opportunity
+            - sales
+          priority: 8
+          instructions: |
+            Follow the team's sales summary playbook...
+      zh_Hans: |
+        - name: blog-writer
+          description: 撰写观点鲜明的技术博客
+          triggers:
+            - 写博客
+            - 技术文章
+          priority: 8
+          instructions: |
+            先判断读者，再输出标题、正文和标签。
+    form: form
+
+  - name: max_active_skills
+    type: number
+    required: false
+    default: 3
+    label:
+      en_US: Max Active Skills
+      zh_Hans: 最大激活技能数
+    min: 1
+    max: 8
+    form: form
+
+  - name: maximum_iterations
+    type: number
+    required: false
+    default: 8
+    label:
+      en_US: Maximum Iterations
+      zh_Hans: 最大迭代次数
+    min: 1
+    max: 30
+    form: form
+
+  - name: debug_mode
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: Debug Mode
+      zh_Hans: 调试模式
+    form: form
+
+extra:
+  python:
+    source: strategies/skill_agent.py

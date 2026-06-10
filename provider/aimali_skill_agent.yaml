@@ -1,0 +1,12 @@
+identity:
+  author: aimali
+  name: aimali_skill_agent_provider
+  icon: icon.jpeg
+  label:
+    en_US: AI Maly Skill Agent Provider
+    zh_Hans: AI码力 Skill Agent 提供者
+  description:
+    en_US: Provides the AI Maly skill-based agent strategy.
+    zh_Hans: 提供 AI码力 Skill Agent 策略，让 Agent 根据任务自动激活技能。
+strategies:
+  - strategies/skill_agent.yaml
